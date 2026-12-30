@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "unified-ats-job-intelligence",
+    "title": "Unified ATS Job Scraper — Greenhouse, Lever, Ashby & Workday (AI-Ready)",
+    "description": "Scrape and normalize live jobs from Greenhouse, Lever (US & EU), Ashby, and Workday in one unified API. Auto-detects ATS from bare company names, extracts structured salaries, remote/hybrid work mode, seniority, tech stack skills, and token-efficient AI Markdown. Pure HTTP, zero proxy markup, Pay-Per-Event.",
+    "version": "1.0",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}

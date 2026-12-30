@@ -1,0 +1,164 @@
+{
+    "title": "Unified ATS Job Scraper Input",
+    "description": "Pass any mix of Greenhouse, Lever (US/EU), Ashby, or Workday career URLs — or just bare company slugs (e.g. 'stripe', 'openai', 'palantir') for automatic ATS detection.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "targets": {
+            "title": "Company Career URLs or Slugs",
+            "type": "array",
+            "description": "List of career board URLs (Greenhouse, Lever US/EU, Ashby, Workday), explicit prefixes (greenhouse:stripe, lever:palantir, ashby:linear), or bare company names (auto-detected across Greenhouse, Ashby, and Lever).",
+            "editor": "stringList",
+            "default": [
+                "https://boards.greenhouse.io/anthropic",
+                "https://jobs.lever.co/palantir",
+                "https://jobs.ashbyhq.com/linear",
+                "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite"
+            ],
+            "prefill": [
+                "https://boards.greenhouse.io/anthropic",
+                "https://jobs.lever.co/palantir",
+                "https://jobs.ashbyhq.com/linear"
+            ]
+        },
+        "keywords": {
+            "title": "Include Keywords (optional)",
+            "type": "array",
+            "description": "Keep only jobs matching at least one keyword in title, skills, or description (case-insensitive). Leave empty to keep all jobs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "excludeKeywords": {
+            "title": "Exclude Title Keywords (optional)",
+            "type": "array",
+            "description": "Skip jobs whose title contains any of these keywords (e.g. 'intern', 'director').",
+            "editor": "stringList",
+            "default": []
+        },
+        "locations": {
+            "title": "Location Filter (optional)",
+            "type": "array",
+            "description": "Keep only jobs matching at least one location substring (e.g. 'Remote', 'New York', 'London', 'San Francisco').",
+            "editor": "stringList",
+            "default": []
+        },
+        "workModes": {
+            "title": "Work Mode Filter (optional)",
+            "type": "array",
+            "description": "Filter by normalized work mode: remote, hybrid, onsite, unspecified.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["remote", "hybrid", "onsite", "unspecified"]
+            },
+            "default": []
+        },
+        "departments": {
+            "title": "Normalized Department Filter (optional)",
+            "type": "array",
+            "description": "Filter by standardized function category for B2B hiring signals.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "engineering",
+                    "ai_ml",
+                    "data",
+                    "product",
+                    "design",
+                    "sales",
+                    "marketing",
+                    "customer_success",
+                    "security",
+                    "finance",
+                    "legal",
+                    "hr_people",
+                    "operations",
+                    "other"
+                ]
+            },
+            "default": []
+        },
+        "seniorityLevels": {
+            "title": "Seniority Filter (optional)",
+            "type": "array",
+            "description": "Filter by normalized seniority level.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "intern",
+                    "entry",
+                    "mid",
+                    "senior",
+                    "staff_principal",
+                    "lead_manager",
+                    "director_vp",
+                    "executive"
+                ]
+            },
+            "default": []
+        },
+        "onlyWithSalary": {
+            "title": "Only Jobs With Disclosed Salary",
+            "type": "boolean",
+            "description": "If enabled, only extract jobs where a salary range was found (structured ATS compensation or parsed from description). Filtered-out jobs are never charged.",
+            "default": false
+        },
+        "minSalary": {
+            "title": "Minimum Salary (Upper Bound, optional)",
+            "type": "integer",
+            "description": "Keep only jobs whose upper salary bound is >= this number (e.g. 150000). Set 0 to disable.",
+            "default": 0,
+            "minimum": 0
+        },
+        "publishedWithinDays": {
+            "title": "Published Within Last N Days (optional)",
+            "type": "integer",
+            "description": "Keep only jobs posted within the last N days. Set 0 to include all active openings.",
+            "default": 0,
+            "minimum": 0
+        },
+        "maxJobsPerCompany": {
+            "title": "Max Jobs Per Company",
+            "type": "integer",
+            "description": "Maximum number of matched jobs to extract per company (0 = unlimited, up to 2,000 for Workday).",
+            "default": 50,
+            "minimum": 0,
+            "maximum": 2000
+        },
+        "maxTotalJobs": {
+            "title": "Max Total Jobs",
+            "type": "integer",
+            "description": "Hard cap on total extracted jobs across all targets to strictly control your budget (0 = unlimited).",
+            "default": 200,
+            "minimum": 0,
+            "maximum": 50000
+        },
+        "fetchWorkdayDetails": {
+            "title": "Fetch Full Workday Job Descriptions",
+            "type": "boolean",
+            "description": "Fetch each Workday job's detail page for full description, salary extraction, and tech skills. Disable for ultra-fast listing-only mode.",
+            "default": true
+        },
+        "includeDescription": {
+            "title": "Include Clean Plain-Text Description",
+            "type": "boolean",
+            "description": "Include cleaned plain-text description (descriptionText) in every item.",
+            "default": true
+        },
+        "includeAiMarkdown": {
+            "title": "Include AI-Agent Ready Markdown",
+            "type": "boolean",
+            "description": "Include compact, token-efficient Markdown (aiMarkdown) optimized for LLMs, RAG, n8n, and MCP tools.",
+            "default": true
+        },
+        "includeHtml": {
+            "title": "Include Raw HTML Description",
+            "type": "boolean",
+            "description": "Include raw descriptionHtml (increases dataset size; leave off unless needed).",
+            "default": false
+        }
+    },
+    "required": ["targets"]
+}

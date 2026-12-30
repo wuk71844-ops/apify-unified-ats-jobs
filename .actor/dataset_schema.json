@@ -1,0 +1,44 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Job Intelligence Overview",
+            "transformation": {
+                "fields": [
+                    "company",
+                    "ats",
+                    "title",
+                    "departmentNormalized",
+                    "seniority",
+                    "workMode",
+                    "location",
+                    "salaryMin",
+                    "salaryMax",
+                    "salaryCurrency",
+                    "skills",
+                    "publishedAt",
+                    "applyUrl"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "company": { "label": "Company", "format": "text" },
+                    "ats": { "label": "ATS", "format": "text" },
+                    "title": { "label": "Job Title", "format": "text" },
+                    "departmentNormalized": { "label": "Department", "format": "text" },
+                    "seniority": { "label": "Seniority", "format": "text" },
+                    "workMode": { "label": "Work Mode", "format": "text" },
+                    "location": { "label": "Location", "format": "text" },
+                    "salaryMin": { "label": "Salary Min", "format": "number" },
+                    "salaryMax": { "label": "Salary Max", "format": "number" },
+                    "salaryCurrency": { "label": "Currency", "format": "text" },
+                    "skills": { "label": "Skills", "format": "array" },
+                    "publishedAt": { "label": "Published", "format": "date" },
+                    "applyUrl": { "label": "Apply", "format": "link" }
+                }
+            }
+        }
+    }
+}
