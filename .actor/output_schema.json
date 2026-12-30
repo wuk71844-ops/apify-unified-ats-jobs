@@ -1,0 +1,26 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Unified ATS Job Intelligence Output",
+    "description": "Structured multi-ATS job dataset (Greenhouse, Lever, Ashby, Workday) and aggregated hiring-signal summary.",
+    "type": "object",
+    "properties": {
+        "jobsOverview": {
+            "type": "string",
+            "title": "Job Intelligence Overview (JSON)",
+            "description": "Normalized job listings with salary ranges, work mode, seniority, tech skills, and apply URLs.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "jobsFullDataset": {
+            "type": "string",
+            "title": "Full Enriched Jobs Dataset (JSON, incl. AI Markdown)",
+            "description": "Complete dataset items including cleaned plain-text descriptions and compact aiMarkdown summaries.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+        },
+        "hiringSummary": {
+            "type": "string",
+            "title": "Hiring Intelligence Summary Report (JSON)",
+            "description": "Aggregated counts by ATS, department, work mode, seniority, salary transparency rate, and top skills.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

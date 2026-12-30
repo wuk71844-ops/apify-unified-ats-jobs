@@ -1,6 +1,30 @@
 {
     "actorSpecification": 1,
-    "fields": {},
+    "fields": {
+        "type": "object",
+        "properties": {
+            "ats": { "type": "string", "description": "Source ATS platform (greenhouse, lever, ashby, workday)." },
+            "jobId": { "type": "string", "description": "Provider-specific job identifier." },
+            "company": { "type": "string", "description": "Company display name." },
+            "companySlug": { "type": "string", "description": "ATS board slug." },
+            "title": { "type": "string", "description": "Job title." },
+            "department": { "type": "string", "description": "Raw department from ATS." },
+            "departmentNormalized": { "type": "string", "description": "Standardized department category." },
+            "seniority": { "type": "string", "description": "Normalized seniority level." },
+            "location": { "type": "string", "description": "Primary location text." },
+            "workMode": { "type": "string", "description": "Normalized work mode (remote, hybrid, onsite, unspecified)." },
+            "hasSalary": { "type": "boolean", "description": "Whether a salary range was extracted." },
+            "salaryMin": { "type": "number", "description": "Lower salary bound." },
+            "salaryMax": { "type": "number", "description": "Upper salary bound." },
+            "salaryCurrency": { "type": "string", "description": "ISO currency code." },
+            "salaryPeriod": { "type": "string", "description": "Compensation interval (year, month, hour)." },
+            "skills": { "type": "array", "items": { "type": "string" }, "description": "Extracted technology and domain skills." },
+            "publishedAt": { "type": "string", "description": "ISO-8601 publication timestamp." },
+            "applyUrl": { "type": "string", "description": "Direct job application URL." },
+            "aiMarkdown": { "type": "string", "description": "Token-efficient Markdown summary for AI Agents and RAG." }
+        },
+        "required": ["ats", "jobId", "company", "title"]
+    },
     "views": {
         "overview": {
             "title": "Job Intelligence Overview",
